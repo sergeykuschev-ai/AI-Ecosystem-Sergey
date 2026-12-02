@@ -12,6 +12,9 @@ const legacyRedirects = new Map<string, string>([
   ['/aromaty-dlya-doma/na-vyvod/keramicheskaya-vaza-dlya-aromapopurri-christian-tortu.html', '/catalog/christian-tortu-potpourri-vase'],
   ['/aromaty-dlya-doma/aromaticheskie-diffuzory-s-palochkami/cultimilano/refil-dlya-zapravki-diffuzora-the-1000ml.html', '/catalog/culti-the-refill-1000'],
   ['/aromaty-dlya-doma/aromaticheskie-diffuzory-s-palochkami/culti-milano/stile-classic-diffuzor-supreme-amber-250ml.html', '/catalog/culti-stile-supreme-amber-250'],
+  ['/aromaty-dlya-doma', '/catalog'],
+  ['/aromaty-dlya-doma/aromaty-dlya-avtomobilya/vinove', '/brands/vinove'],
+  ['/aromaty-dlya-doma/aromaticheskie-svechi/vellutier', '/brands/vellutier'],
 ])
 
 /** Exact legacy pages and catalog pagination only; commerce is excluded. */
@@ -36,4 +39,4 @@ export function proxy(request: NextRequest) {
   return NextResponse.next()
 }
 
-export const config = { matcher: ['/catalog', '/kontakty.html', '/aromaty-dlya-doma/aromaticheskie-svechi', '/dostavka.html', '/decor-classic-diffuzor-aramara-250ml.html', '/vellutier-svecha-bolshaya-vecherniy-tost-515gr-midnight-toast.html', '/aromaty-dlya-doma/aromatizaciya-biznesa/apparat-dlya-aromatizacii-pomeshcheniy-aromagroup-dispenser-liquid-pro.html', '/aromaty-dlya-doma/aromaty-dlya-avtomobilya/vinove/aromatizator-dlya-avtomobilya-vinove-leather-espresso-korichnevaya-koja-indianapolis-indianapolis.html', '/aromaty-dlya-doma/na-vyvod/keramicheskaya-vaza-dlya-aromapopurri-christian-tortu.html', '/aromaty-dlya-doma/aromaticheskie-diffuzory-s-palochkami/cultimilano/refil-dlya-zapravki-diffuzora-the-1000ml.html', '/aromaty-dlya-doma/aromaticheskie-diffuzory-s-palochkami/culti-milano/stile-classic-diffuzor-supreme-amber-250ml.html'] }
+export const config = { matcher: ['/catalog', '/kontakty.html', '/aromaty-dlya-doma/aromaticheskie-svechi', '/dostavka.html', '/decor-classic-diffuzor-aramara-250ml.html', '/vellutier-svecha-bolshaya-vecherniy-tost-515gr-midnight-toast.html', '/aromaty-dlya-doma/aromatizaciya-biznesa/apparat-dlya-aromatizacii-pomeshcheniy-aromagroup-dispenser-liquid-pro.html', '/aromaty-dlya-doma/aromaty-dlya-avtomobilya/vinove/aromatizator-dlya-avtomobilya-vinove-leather-espresso-korichnevaya-koja-indianapolis-indianapolis.html', '/aromaty-dlya-doma/na-vyvod/keramicheskaya-vaza-dlya-aromapopurri-christian-tortu.html', '/aromaty-dlya-doma/aromaticheskie-diffuzory-s-palochkami/cultimilano/refil-dlya-zapravki-diffuzora-the-1000ml.html', '/aromaty-dlya-doma/aromaticheskie-diffuzory-s-palochkami/culti-milano/stile-classic-diffuzor-supreme-amber-250ml.html', '/aromaty-dlya-doma', '/aromaty-dlya-doma/aromaty-dlya-avtomobilya/vinove', '/aromaty-dlya-doma/aromaticheskie-svechi/vellutier'] }
