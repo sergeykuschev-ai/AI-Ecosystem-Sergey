@@ -2,6 +2,9 @@ import { publicRobots } from '../../src/seo/indexing'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { InfoPage } from '../../components/InfoPage'
+import { InfoSelection } from '../../components/InfoSelection'
+
+export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Доставка Ozon и бесплатный самовывоз в Хабаровске | VOZDOOH',
@@ -10,7 +13,8 @@ export const metadata: Metadata = {
   robots: publicRobots(),
 }
 
-export default function DeliveryPage() {
+export default async function DeliveryPage() {
+  const selection = await InfoSelection()
   return (
     <InfoPage
       eyebrow="Доставка"
@@ -41,6 +45,7 @@ export default function DeliveryPage() {
         <p>Сохранённый заказ ещё не означает подтверждённую оплату или резерв товаров. Подтверждение оплаты проверяется сервером; для самовывоза дождитесь готовности заказа, для доставки — согласования тарифа и отправки.</p>
         <nav className="landingLinks" aria-label="Условия покупки"><Link href="/payment">Оплата товаров</Link><Link href="/khabarovsk">Самовывоз в Хабаровске</Link><Link href="/moscow">VOZDOOH в Москве</Link><Link href="/saint-petersburg">VOZDOOH в Санкт-Петербурге</Link><Link href="/catalog">Выбрать товары</Link></nav>
       </section>
+      {selection}
     </InfoPage>
   )
 }
