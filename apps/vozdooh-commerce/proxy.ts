@@ -1,15 +1,27 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { catalogPaginationPolicy } from './src/seo/catalogPolicy'
 
+const legacyRedirects = new Map<string, string>([
+  ['/kontakty.html', '/contacts'],
+  ['/aromaty-dlya-doma/aromaticheskie-svechi', '/categories/candles'],
+  ['/dostavka.html', '/delivery'],
+  ['/decor-classic-diffuzor-aramara-250ml.html', '/catalog/culti-decor-aramara-250'],
+  ['/vellutier-svecha-bolshaya-vecherniy-tost-515gr-midnight-toast.html', '/catalog/vellutier-midnight-toast-515'],
+  ['/aromaty-dlya-doma/aromatizaciya-biznesa/apparat-dlya-aromatizacii-pomeshcheniy-aromagroup-dispenser-liquid-pro.html', '/catalog/aromagroup-dispenser-liquid-pro'],
+  ['/aromaty-dlya-doma/aromaty-dlya-avtomobilya/vinove/aromatizator-dlya-avtomobilya-vinove-leather-espresso-korichnevaya-koja-indianapolis-indianapolis.html', '/catalog/vinove-indianapolis-leather-espresso'],
+  ['/aromaty-dlya-doma/na-vyvod/keramicheskaya-vaza-dlya-aromapopurri-christian-tortu.html', '/catalog/christian-tortu-potpourri-vase'],
+  ['/aromaty-dlya-doma/aromaticheskie-diffuzory-s-palochkami/cultimilano/refil-dlya-zapravki-diffuzora-the-1000ml.html', '/catalog/culti-the-refill-1000'],
+  ['/aromaty-dlya-doma/aromaticheskie-diffuzory-s-palochkami/culti-milano/stile-classic-diffuzor-supreme-amber-250ml.html', '/catalog/culti-stile-supreme-amber-250'],
+])
+
 /** Exact legacy pages and catalog pagination only; commerce is excluded. */
 export function proxy(request: NextRequest) {
-  const legacy = request.nextUrl.pathname === '/kontakty.html' || request.nextUrl.pathname === '/kontakty.html/'
-    ? '/contacts'
-    : request.nextUrl.pathname === '/aromaty-dlya-doma/aromaticheskie-svechi' || request.nextUrl.pathname === '/aromaty-dlya-doma/aromaticheskie-svechi/'
-      ? '/categories/candles' : null
+  const pathname = request.nextUrl.pathname
+  const exactPath = pathname.endsWith('/') ? pathname.slice(0, -1) : pathname
+  const legacy = legacyRedirects.get(exactPath)
   if (legacy && (request.method === 'GET' || request.method === 'HEAD')) {
-    // Fixed same-origin destinations deliberately discard every legacy query.
-    const response = NextResponse.redirect(new URL(legacy, request.url), 301)
+    // Trusted canonical origin deliberately ignores request Host and every legacy query.
+    const response = NextResponse.redirect(new URL(legacy, 'https://vozdooh27.ru'), 301)
     response.headers.set('Referrer-Policy', 'no-referrer')
     return response
   }
@@ -24,4 +36,4 @@ export function proxy(request: NextRequest) {
   return NextResponse.next()
 }
 
-export const config = { matcher: ['/catalog', '/kontakty.html', '/aromaty-dlya-doma/aromaticheskie-svechi'] }
+export const config = { matcher: ['/catalog', '/kontakty.html', '/aromaty-dlya-doma/aromaticheskie-svechi', '/dostavka.html', '/decor-classic-diffuzor-aramara-250ml.html', '/vellutier-svecha-bolshaya-vecherniy-tost-515gr-midnight-toast.html', '/aromaty-dlya-doma/aromatizaciya-biznesa/apparat-dlya-aromatizacii-pomeshcheniy-aromagroup-dispenser-liquid-pro.html', '/aromaty-dlya-doma/aromaty-dlya-avtomobilya/vinove/aromatizator-dlya-avtomobilya-vinove-leather-espresso-korichnevaya-koja-indianapolis-indianapolis.html', '/aromaty-dlya-doma/na-vyvod/keramicheskaya-vaza-dlya-aromapopurri-christian-tortu.html', '/aromaty-dlya-doma/aromaticheskie-diffuzory-s-palochkami/cultimilano/refil-dlya-zapravki-diffuzora-the-1000ml.html', '/aromaty-dlya-doma/aromaticheskie-diffuzory-s-palochkami/culti-milano/stile-classic-diffuzor-supreme-amber-250ml.html'] }
