@@ -12,6 +12,8 @@
  * Optional: AUDIT_BASE_URL=https://staging.example.com npm run audit:seo
  */
 
+import { isMonitoredCommercialPath, REQUIRED_ROBOTS_DISALLOWS } from "../../lib/seo/amursk-commercial-audit-paths";
+
 interface FetchResult {
   status: number;
   location: string | null;
@@ -62,7 +64,6 @@ const LEGAL_PATHS = ["/politika-konfidencialnosti/", "/soglasie-na-obrabotku-dan
 
 const PRIVATE_PATH_FRAGMENTS = ["/api/", "/admin/", "/preview/", "/directus/", "/_next/"];
 
-const ROBOTS_DISALLOW_EXPECTED = ["/api/", "/admin/", "/preview/", "/directus/", "/_next/"];
 
 const FORBIDDEN_JSON_LD_KEYS = new Set([
   "aggregateRating",
@@ -232,7 +233,7 @@ async function main(): Promise<void> {
   const robots = await fetchPath(baseUrl, "/robots.txt");
   findings.push({ ok: robots.status === 200, severity: "error", scope: "/robots.txt", message: `expected HTTP 200, got ${robots.status}` });
   const robotsBody = robots.body.toLowerCase();
-  for (const privatePath of ROBOTS_DISALLOW_EXPECTED) {
+  for (const privatePath of REQUIRED_ROBOTS_DISALLOWS) {
     findings.push({
       ok: robotsBody.includes(`disallow: ${privatePath}`),
       severity: "error",
@@ -322,10 +323,10 @@ async function main(): Promise<void> {
     }
   }
 
-  // --- dynamic routes from the sitemap (city and store pages) ---
+  // --- dynamic regional routes and all commercial categories for the three Amursk shops ---
   const dynamicPaths = [...sitemapUrlSet]
     .map((url) => new URL(url).pathname)
-    .filter((path) => path.startsWith("/stores/") && path !== "/stores/");
+    .filter(isMonitoredCommercialPath);
   for (const path of dynamicPaths) {
     const result = await fetchPath(baseUrl, path);
     const snapshot = snapshotPage(path, result);
