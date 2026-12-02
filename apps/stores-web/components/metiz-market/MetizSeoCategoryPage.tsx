@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { LocalStoreNetworkLinks } from "@/components/seo/LocalStoreNetworkLinks";
 import { BrandStoreContact } from "@/components/stores/BrandStoreContact";
+import { CategoryHeroActions } from "@/components/stores/CategoryHeroActions";
 import { Container } from "@/components/ui/Container";
 import {
   METIZ_SEO_CATEGORIES,
@@ -62,14 +63,7 @@ export async function MetizSeoCategoryPage({ category }: MetizSeoCategoryPagePro
             <p className="eyebrow">Метиз Маркет · {category.label}</p>
             <h1>{category.h1}</h1>
             <p className="lead">{category.lead}</p>
-            <div className="button-row">
-              <Link className="button button--primary" href="/metiz-market/">
-                Все крепёж и инструмент
-              </Link>
-              <Link className="button button--secondary" href="/kontakty/">
-                Адрес и контакты
-              </Link>
-            </div>
+            <CategoryHeroActions brand={brand} store={store} overviewLabel="Разделы «Метиз Маркета»" />
           </div>
         </header>
 
