@@ -22,6 +22,7 @@ test("category headers offer an actual telephone call for every Amursk commercia
     assert.ok(markup.includes(`href="tel:${telephone}"`), `missing call for ${slug}`);
     assert.match(markup, new RegExp(`href="/${slug}/?"`), `missing overview for ${slug}`);
     assert.ok(markup.includes("Позвонить и уточнить наличие"));
+    assert.ok(markup.includes("category-hero-actions"), "mobile-specific button layout missing");
     assert.ok(!markup.includes("Миска"), `store data leaked into ${slug}`);
   }
 });

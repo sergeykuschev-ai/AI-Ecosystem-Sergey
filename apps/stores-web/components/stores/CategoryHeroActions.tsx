@@ -18,7 +18,7 @@ export function CategoryHeroActions({ brand, store, overviewLabel }: CategoryHer
   );
 
   return (
-    <div className="button-row">
+    <div className="button-row category-hero-actions">
       {canCall && store ? (
         <TrackedLink
           className="button button--primary"
