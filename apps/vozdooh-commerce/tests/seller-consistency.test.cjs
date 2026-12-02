@@ -52,7 +52,7 @@ test('business page is public, linked and keeps confirmed contact facts', () => 
   assert.match(html, /vozdooh.kms@yandex.ru/)
 })
 
-test('footer customer information links resolve to implemented pages', () => {
+test('footer customer information links resolve to implemented pages', async () => {
   const { SiteFooter } = require('../components/SiteFooter.tsx')
   const html = render(SiteFooter)
   for (const route of ['delivery', 'payment', 'returns', 'contacts', 'privacy', 'offer', 'user-agreement']) {
@@ -60,6 +60,6 @@ test('footer customer information links resolve to implemented pages', () => {
     const page = require(`../app/${route}/page.tsx`)
     assert.equal(typeof page.default, 'function')
     assert.equal(page.metadata.robots.index, false)
-    assert.ok(render(page.default).includes('<h1>'))
+    assert.ok(renderToStaticMarkup(await page.default()).includes('<h1>'))
   }
 })

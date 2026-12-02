@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { InfoPage } from '../../components/InfoPage'
+import { InfoSelection } from '../../components/InfoSelection'
+
+export const dynamic = 'force-dynamic'
 import { publicRobots } from '../../src/seo/indexing'
 
 export const metadata: Metadata = {
@@ -11,7 +14,8 @@ export const metadata: Metadata = {
   openGraph: { title: 'VOZDOOH в Санкт-Петербурге — ароматы для дома с отправкой из Хабаровска', description: 'Как выбрать пункт Ozon в Санкт-Петербурге и что проверить до получения заказа.', url: '/saint-petersburg' },
 }
 
-export default function SaintPetersburgPage() {
+export default async function SaintPetersburgPage() {
+  const selection = await InfoSelection()
   return (
     <InfoPage
       eyebrow="VOZDOOH · Санкт-Петербург"
@@ -47,6 +51,7 @@ export default function SaintPetersburgPage() {
           <Link href="/moscow">VOZDOOH в Москве</Link>
         </nav>
       </section>
+      {selection}
     </InfoPage>
   )
 }
