@@ -2,6 +2,7 @@ import type { EditorialProduct, TradeProduct } from './contracts'
 import { emptyEditorial } from './repository'
 import { reviewedDescription } from './reviewedContent'
 import { reviewedSiberianPineForest } from './siberianPineForest'
+import { reviewedCottonFlowerDiffuser } from './cottonFlowerDiffuser'
 
 const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const has = (name: string, pattern: RegExp) => pattern.test(name.toLowerCase())
@@ -253,7 +254,9 @@ export function stagedEditorial(trades: readonly TradeProduct[]): Record<string,
     const reviewed = reviewedDescription(trade)
     const content = { ...base, slug: patch.slug ?? generated, description: fallbackDescription, ...patch, ...(reviewed ? { description: reviewed } : {}) }
     const reviewedCandle = reviewedSiberianPineForest({ id: trade.sku, isActive: true, trade, editorial: content })
-    result[trade.sku] = reviewedCandle ? { ...content, description: reviewedCandle.description } : content
+    const reviewedDiffuser = reviewedCottonFlowerDiffuser({ id: trade.sku, isActive: true, trade, editorial: content })
+    const description = reviewedCandle?.description ?? reviewedDiffuser?.description
+    result[trade.sku] = description ? { ...content, description } : content
   }
   return result
 }

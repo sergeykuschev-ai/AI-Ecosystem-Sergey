@@ -2,6 +2,7 @@ import type { CatalogProduct } from './contracts'
 import { fragranceFactsFor } from './fragranceFacts'
 import { productPresentation } from './presentation'
 import { reviewedSiberianPineForest } from './siberianPineForest'
+import { reviewedCottonFlowerDiffuser } from './cottonFlowerDiffuser'
 
 // Reviewed positive-stock scope and evidence: research/product-seo-2026-10-12.md.
 const reviewedBrandsBySku: Record<string, string> = {
@@ -18,6 +19,8 @@ const reviewedBrandsBySku: Record<string, string> = {
  * Scent claims come only from reviewed facts or the concise editorial description.
  */
 export function reviewedProductSearchDescription(product: CatalogProduct): string | null {
+  const reviewedDiffuser = reviewedCottonFlowerDiffuser(product)
+  if (reviewedDiffuser) return reviewedDiffuser.metadataDescription
   if (!reviewedBrandsBySku[product.trade.sku] ||
       reviewedBrandsBySku[product.trade.sku] !== product.trade.brand ||
       (product.trade.stock ?? 0) <= 0) return null
