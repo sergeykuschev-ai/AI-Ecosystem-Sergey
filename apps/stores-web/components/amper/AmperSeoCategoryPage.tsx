@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { LocalStoreNetworkLinks } from "@/components/seo/LocalStoreNetworkLinks";
 import { BrandStoreContact } from "@/components/stores/BrandStoreContact";
+import { CategoryHeroActions } from "@/components/stores/CategoryHeroActions";
 import { Container } from "@/components/ui/Container";
 import {
   AMPER_SEO_CATEGORIES,
@@ -62,14 +63,7 @@ export async function AmperSeoCategoryPage({ category }: AmperSeoCategoryPagePro
             <p className="eyebrow">Ампер · {category.label}</p>
             <h1>{category.h1}</h1>
             <p className="lead">{category.lead}</p>
-            <div className="button-row">
-              <Link className="button button--primary" href="/amper/">
-                Все электротовары
-              </Link>
-              <Link className="button button--secondary" href="/kontakty/">
-                Адрес и контакты
-              </Link>
-            </div>
+            <CategoryHeroActions brand={brand} store={store} overviewLabel="Разделы «Ампера»" />
           </div>
         </header>
 

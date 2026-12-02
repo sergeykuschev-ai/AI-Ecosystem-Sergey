@@ -64,6 +64,11 @@ p { margin: 0 0 1rem; }
 .button { min-height: 3rem; display: inline-flex; align-items: center; justify-content: center; padding: 0.7rem 1.1rem; border: 2px solid var(--accent); border-radius: 0.65rem; font-weight: 800; text-decoration: none; }
 .button--primary { color: white; background: var(--accent); }
 .button--secondary { color: var(--accent); background: white; }
+/* Store-category call actions stack at phone widths without affecting other stores. */
+@media (max-width: 41.999rem) {
+  .category-hero-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .category-hero-actions .button { width: 100%; min-width: 0; text-align: center; }
+}
 .section { padding: clamp(1.5rem, 4vw, 2.75rem) 0; }
 
 .loading-skeleton { border-radius: 0.4rem; background: var(--surface-soft, #eef2f7); }
