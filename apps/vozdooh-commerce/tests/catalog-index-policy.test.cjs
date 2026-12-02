@@ -34,7 +34,7 @@ test('catalog proxy returns actual 404 or a preserving 308 and is scoped away fr
   const { NextRequest } = require('next/server')
   const { proxy, config } = require('../proxy.ts')
   assert.equal(config.matcher[0], '/catalog')
-  assert.equal(config.matcher.length, 11)
+  assert.equal(config.matcher.length, 14)
   const missing = proxy(new NextRequest('https://example.test/catalog?page=2'))
   assert.equal(missing.status, 404)
   assert.match(missing.headers.get('X-Robots-Tag'), /noindex/)

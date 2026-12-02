@@ -5,11 +5,11 @@ const fs = require('node:fs')
 const vm = require('node:vm')
 const path = require('node:path')
 
-test('slash normalization exempts exactly the ten legacy paths and preserves other routes', () => {
+test('slash normalization exempts exactly the thirteen legacy paths and preserves other routes', () => {
   const proxy = fs.readFileSync(path.join(__dirname, '../proxy.ts'), 'utf8')
   const config = fs.readFileSync(path.join(__dirname, '../next.config.ts'), 'utf8')
   const legacyPaths = [...proxy.matchAll(/^  \['([^']+)', '[^']+'\],$/gm)].map(match => match[1])
-  assert.equal(legacyPaths.length, 10)
+  assert.equal(legacyPaths.length, 13)
   const sourceLiteral = config.match(/source: ('[^']*kontakty[^']*')/)[1]
   const source = vm.runInNewContext(sourceLiteral)
   const slashRule = new RegExp(`^${source.replace('/:path(', '/(')}$`)

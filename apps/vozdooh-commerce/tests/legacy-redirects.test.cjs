@@ -15,11 +15,14 @@ test('only proven legacy paths permanently redirect GET/HEAD, discarding the who
     '/aromaty-dlya-doma/aromaty-dlya-avtomobilya/vinove/aromatizator-dlya-avtomobilya-vinove-leather-espresso-korichnevaya-koja-indianapolis-indianapolis.html': '/catalog/vinove-indianapolis-leather-espresso',
     '/aromaty-dlya-doma/na-vyvod/keramicheskaya-vaza-dlya-aromapopurri-christian-tortu.html': '/catalog/christian-tortu-potpourri-vase',
     '/aromaty-dlya-doma/aromaticheskie-diffuzory-s-palochkami/cultimilano/refil-dlya-zapravki-diffuzora-the-1000ml.html': '/catalog/culti-the-refill-1000',
-    '/aromaty-dlya-doma/aromaticheskie-diffuzory-s-palochkami/culti-milano/stile-classic-diffuzor-supreme-amber-250ml.html': '/catalog/culti-stile-supreme-amber-250'
+    '/aromaty-dlya-doma/aromaticheskie-diffuzory-s-palochkami/culti-milano/stile-classic-diffuzor-supreme-amber-250ml.html': '/catalog/culti-stile-supreme-amber-250',
+    '/aromaty-dlya-doma': '/catalog',
+    '/aromaty-dlya-doma/aromaty-dlya-avtomobilya/vinove': '/brands/vinove',
+    '/aromaty-dlya-doma/aromaticheskie-svechi/vellutier': '/brands/vellutier'
   }
   assert.deepEqual(require('../proxy.ts').config.matcher, ['/catalog', ...Object.keys(paths)])
   for (const [source, destination] of Object.entries(paths)) for (const path of [source, `${source}/`]) for (const method of ['GET', 'HEAD']) {
-    const response = proxy(new NextRequest(`https://untrusted.test${path}?token=private&next=https%3A%2F%2Fevil.test&brand=ignored`, { method, headers: { host: 'evil.test', 'x-forwarded-host': 'evil.test' } }))
+    const response = proxy(new NextRequest(`https://untrusted.test${path}?token=private&next=https%3A%2F%2Fevil.test&brand=ignored&page=2&page=1`, { method, headers: { host: 'evil.test', 'x-forwarded-host': 'evil.test', 'x-forwarded-proto': 'http', forwarded: 'host=evil.test;proto=http' } }))
     assert.equal(response.status, 301)
     assert.equal(response.headers.get('location'), `https://vozdooh27.ru${destination}`)
     assert.equal(response.headers.get('referrer-policy'), 'no-referrer')
@@ -39,7 +42,7 @@ test('no broad legacy mask, destination loop, commerce interception or unsafe me
 
 test('all exact matchers reject unsafe methods, suffixes and destination loops', () => {
   const { config } = require('../proxy.ts')
-  assert.equal(config.matcher.length, 11)
+  assert.equal(config.matcher.length, 14)
   for (const path of config.matcher.filter(path => path !== '/catalog')) {
     assert.ok(!/[():*?]/.test(path), path)
     for (const suffix of ['', '/']) for (const method of ['POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']) {
