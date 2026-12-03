@@ -1,3 +1,5 @@
+import { HolidayCampaign } from '../components/holiday/HolidayCampaign'
+import { holidaySelection } from '../src/catalog/holidayCampaign'
 import { availableCollections } from '../src/catalog/collections'
 import { ContextualCatalogLinks } from '../components/ContextualCatalogLinks'
 import { MerchSection } from '../components/MerchSection'
@@ -52,6 +54,7 @@ export const metadata: Metadata = {
 
 export default async function Home() {
   const products = storefrontProducts(await withValidImages(await (await getCatalogRepository()).list()))
+  const holiday = holidaySelection(products, process.env.VOZDOOH_HOLIDAY_2026, new Date())
   const sellableProducts = products.filter((product) => (product.trade.stock ?? 0) > 0)
   const selection = availableCollections(products).find((collection) => collection.slug === 'vozdooh-selection')
   const curated = curatorSelection(sellableProducts)
@@ -75,6 +78,7 @@ export default async function Home() {
   return (
     <main>
       <SiteHeader />
+      {holiday ? <HolidayCampaign products={holiday.products} hero={holiday.hero} /> : (
       <section className="hero">
         <div className="heroScene" aria-hidden="true">
           <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -146,6 +150,8 @@ export default async function Home() {
         </div>
         <span className="edition">CURATED HOME FRAGRANCE · 2026</span>
       </section>
+
+      )}
 
       <section className="homeBenefits" aria-label="Покупки в VOZDOOH">
         <div><h2>Коллекции брендов</h2><p>Название, объём и фотографии — в карточке каждого аромата.</p><Link href="/brands">Знакомство с брендами →</Link></div>

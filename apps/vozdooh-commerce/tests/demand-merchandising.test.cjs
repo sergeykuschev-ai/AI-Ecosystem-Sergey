@@ -86,7 +86,15 @@ require.extensions['.tsx']=(module,filename)=>module._compile(ts.transpileModule
 test('homepage renders one externally evidenced popular shelf without internal demand tiers',async()=>{
   const source=require('../src/catalog/source.ts')
   const old=source.getCatalogRepository
+  const stylesheet=require.resolve('../components/holiday/holiday.module.css')
+  const oldCssLoader=require.extensions['.css']
   try {
+    // Node renders markup here without Next's CSS Modules bundler.
+    require.extensions['.css']=(module,filename)=>{
+      if(filename===stylesheet) { module.exports={};return }
+      if(oldCssLoader) { oldCssLoader(module,filename);return }
+      throw new Error('Unexpected stylesheet in homepage test: '+filename)
+    }
     source.getCatalogRepository=async()=>({list:async()=>products})
     const Home=require('../app/page.tsx').default
     const html=require('react-dom/server').renderToStaticMarkup(await Home())
@@ -96,5 +104,9 @@ test('homepage renders one externally evidenced popular shelf without internal d
     for(const p of homePopularProducts(products)) {
       assert.ok(block.includes(`/catalog/${p.editorial.slug}`),p.trade.sku)
     }
-  } finally {source.getCatalogRepository=old}
+  } finally {
+    source.getCatalogRepository=old
+    if(oldCssLoader) require.extensions['.css']=oldCssLoader
+    else delete require.extensions['.css']
+  }
 })
