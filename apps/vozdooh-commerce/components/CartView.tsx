@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
+import { CartPickupPreview } from './CartPickupPreview'
 import { catalogImage, productPresentation } from '../src/catalog/presentation'
 import { useEffect, useMemo, useSyncExternalStore } from 'react'
 import { clearCart, getCartSnapshot, getServerCartSnapshot, setLineQuantity, subscribeCart } from '../src/cart/storage'
@@ -79,6 +80,7 @@ export function CartView({ products, demo }: { products: CatalogProduct[]; demo:
           <p className="cartClearRow"><button type="button" className="removeButton" onClick={() => clearCart()}>Очистить корзину</button></p>
         </div>
         <aside className="cartAside">
+          <CartPickupPreview />
           <span className="eyebrow">Итог</span>
           <h2>Оформление заказа</h2>
           <p>{demo ? 'Корзина работает в демонстрационном режиме и хранится только в вашем браузере. Цены, наличие и стоимость доставки появятся после синхронизации с 1С — до этого заказы не создаются.' : 'Оплатите товары онлайн через Ozon Pay. Доступны доставка и бесплатный самовывоз. Стоимость доставки согласуется отдельно и не входит в оплату товаров. Оплата подтверждается после проверки платежа.'}</p>
