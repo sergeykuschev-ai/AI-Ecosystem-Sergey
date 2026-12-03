@@ -2,7 +2,7 @@
 const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const { readFileSync } = require('node:fs')
-const { holidaySelection, holidayEnd, holidaySlugs, holidayPriceBand } = require('../src/catalog/holidayCampaign.ts')
+const { holidaySelection, holidayEnd, holidaySlugs, holidayCandleSlugs, holidayPriceBand } = require('../src/catalog/holidayCampaign.ts')
 const now = new Date('2026-12-03T00:00:00Z')
 const product = (slug = holidaySlugs[0], trade = {}) => ({
   id: slug, isActive: true,
@@ -44,4 +44,21 @@ test('server flag and dormant H1 remain scoped; initial cards and filters need n
   assert.match(component, /defaultChecked/)
   assert.match(component, /key=\{product.editorial.slug\}/)
   assert.match(component, /<ProductCard product=\{product\}/)
+})
+
+test('seasonal candles are a separate in-stock shelf with no duplicate gift cards', () => {
+  const aromatic = holidayCandleSlugs.map((slug, index) => product(slug, { price: [6000,4900,3500,1820][index] }))
+  const gifts = product('teatro-xmas-gift-set')
+  const result = holidaySelection([aromatic[3],gifts,aromatic[0],aromatic[1],aromatic[2]], 'true', now)
+  assert.equal(result.hero, gifts)
+  assert.deepEqual(result.products, [gifts])
+  assert.deepEqual(result.candles, aromatic)
+  assert.equal(new Set([...result.products,...result.candles].map(x => x.editorial.slug)).size,5)
+  const candlesOnly = holidaySelection([product(holidayCandleSlugs[0], { stock: 0 }),aromatic[1],aromatic[2]],'true',now)
+  assert.deepEqual(candlesOnly.products,[])
+  assert.deepEqual(candlesOnly.candles,[aromatic[1],aromatic[2]])
+  assert.equal(candlesOnly.hero,aromatic[1])
+  const giftsOnly = holidaySelection([gifts,product(holidayCandleSlugs[0], { stock: 0 })],'true',now)
+  assert.deepEqual(giftsOnly.candles,[])
+  assert.equal(holidaySelection([product(holidayCandleSlugs[1], { stock: 0 })],'true',now),null)
 })

@@ -78,7 +78,7 @@ export default async function Home() {
   return (
     <main>
       <SiteHeader />
-      {holiday ? <HolidayCampaign products={holiday.products} hero={holiday.hero} /> : (
+      {holiday ? <HolidayCampaign products={holiday.products} candles={holiday.candles} hero={holiday.hero} /> : (
       <section className="hero">
         <div className="heroScene" aria-hidden="true">
           <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
