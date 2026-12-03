@@ -1,0 +1,9 @@
+# Holiday homepage candidate
+
+Inactive by default. The server homepage reads only `VOZDOOH_HOLIDAY_2026`; the exact value `true` enables the campaign. No environment configuration is changed by this candidate. Remove or disable the flag to restore the original hero and H1. The campaign expires at 2027-01-16 00:00 Asia/Vladivostok, exclusive (end of January 15).
+
+Selection uses the same validated provider snapshot and existing purchasability selector, with finite explicit stock of at least one unit. Missing/empty selection or invalid time restores the original hero. Provider loading errors retain the existing failure behavior; no demo fallback is introduced. Priority is the owner-supplied slug order; the first eligible item supplies its real photo and label. The exact TEATRO gift set uses a lightweight cutout derived from its original catalog photo. Other eligible products use their own verified catalog images.
+
+Native radio budget controls work without JavaScript, with arrow-key selection and focus indication. Every initial card is server-rendered using ProductCard. Fractional RUB prices use continuous boundaries: <=6000, >6000 through 12000, >12000; the filter labels follow the same boundaries. Filtering is presentation only, keyed by stable slug, and introduces no routes or query parameters. CSS :has support is required for filtering; older browsers keep all cards visible. No motion is added.
+
+Checks: `node --require ./scripts/register-typescript.cjs --test tests/holiday-campaign.test.cjs`, `npm.cmd run typecheck`, `npm.cmd run lint`. No runtime configuration, deployment, dependency, checkout or SEO changes. An isolated build passed with a synthetic eight-product fixture. Server HTML preserves the dormant homepage and renders one H1 when active; Edge at 390 px and desktop passed overflow, image, anchor, keyboard and budget checks (8/3/2/3/8).
