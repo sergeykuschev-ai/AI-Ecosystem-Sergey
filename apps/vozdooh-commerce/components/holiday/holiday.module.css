@@ -94,3 +94,23 @@
   .caption { margin-top:7px; }
   .gifts { padding:36px 6%; }
 }
+
+.actions {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px 18px;
+  margin-top:clamp(16px,2.1vw,28px);
+}
+.actions .cta { margin-top:0; }
+.candleLink {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  color:#efd3a1;
+  font-weight:650;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+.candleLink:hover { color:#fae3ba; }
+.candles { background:#f3e8d8; }
