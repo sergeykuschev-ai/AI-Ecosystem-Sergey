@@ -9,23 +9,18 @@ export function HolidayCampaign({ products, hero }: { products: CatalogProduct[]
   const isXmasSet = hero.editorial.slug === 'teatro-xmas-gift-set' && hero.trade.sku === 'CAPP-XMTFU'
   const image = isXmasSet ? '/campaign/holiday-2026/teatro-xmas.webp' : catalogImage(hero)!
   return <>
-    <a className={styles.seasonLink} href="#holiday-gifts">Подарки к зимним праздникам →</a>
+    <a className={styles.seasonLink} href="#holiday-gifts">Подарки к Новому году →</a>
     <section className={styles.hero} aria-labelledby="holiday-title">
       <div className={styles.copy}>
-        <p>VOZDOOH · Зимняя подборка</p>
-        <h1 id="holiday-title">Ароматы в подарок</h1>
-        <p>Выберите аромат для дома из текущего наличия.</p>
+        <p className={styles.eyebrow}>Новогодняя подборка VOZDOOH</p>
+        <h1 id="holiday-title">Подарки к Новому году</h1>
+        <p className={styles.description}>Свечи, диффузоры и подарочные наборы в наличии.</p>
         <a className={styles.cta} href="#holiday-gifts">Выбрать подарок</a>
       </div>
       <div className={styles.art}>
-        <svg className={styles.fir} viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-          <g fill="none" stroke="currentColor" strokeWidth="1.5">
-            <path d="M340 390 260 30 M278 110 220 65 M278 110 312 55 M291 170 210 110 M291 170 333 100 M305 235 215 160 M305 235 353 155 M320 300 225 220 M320 300 373 220" />
-          </g>
-        </svg>
         <a className={styles.product} href={`/catalog/${hero.editorial.slug}`}>
           <span className={isXmasSet ? `${styles.photo} ${styles.cutout}` : styles.photo}><Image src={image} alt={hero.trade.name} fill sizes="(max-width: 760px) 80vw, 36vw" priority /></span>
-          <span>{hero.trade.brand} · {productPresentation(hero).title}</span>
+          <span className={styles.caption}>{isXmasSet ? 'TEATRO · Новогодний подарочный набор' : `${hero.trade.brand} · ${productPresentation(hero).title}`}</span>
         </a>
       </div>
     </section>
