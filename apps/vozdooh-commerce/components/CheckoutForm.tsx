@@ -207,7 +207,7 @@ export function CheckoutForm({ products, enabled }: { products: CatalogProduct[]
 
   return (
     <section className="checkoutSection">
-      <form id="request-form" className="checkoutForm" onSubmit={submit} aria-busy={pending}>
+      <form id="request-form" className="checkoutForm ym-hide-content ym-disable-keys ym-disable-submit" onSubmit={submit} aria-busy={pending}>
         <fieldset disabled={pending}>
           <legend>Контактные данные</legend>
           <div className="fieldGrid">
@@ -270,7 +270,6 @@ export function CheckoutForm({ products, enabled }: { products: CatalogProduct[]
         </fieldset>
         <label className="consentField"><input type="checkbox" name="consent" required disabled={pending} /> Согласен на сохранение имени, телефона, email и указанных данных получения для обработки заказа, связи со мной и отправки сервисных уведомлений о его статусе. Данные хранятся на сервере VOZDOOH.</label>
         <label className="consentField"><input type="checkbox" name="marketingConsent" disabled={pending} /> Согласен получать на email новости VOZDOOH, новые поступления и специальные предложения. От рассылки можно отказаться в любой момент.</label>
-        <p><Link className="textLink" href="/privacy">Политика конфиденциальности</Link> · <Link className="textLink" href="/delivery">Условия доставки</Link> · <Link className="textLink" href="/payment">Порядок оплаты</Link></p>
         {error && <p role="alert">{error}</p>}
       </form>
 
@@ -292,6 +291,8 @@ export function CheckoutForm({ products, enabled }: { products: CatalogProduct[]
         <button type="submit" form="request-form" className="primary" disabled={!enabled || !valid || pending}>
           {pending ? 'Сохраняем…' : 'Оформить заказ'}
         </button>
+        <p>Условия покупки — в <Link className="textLink" href="/offer" target="_blank" rel="noopener noreferrer">публичной оферте</Link>. Как мы используем данные для заказа — в <Link className="textLink" href="/privacy" target="_blank" rel="noopener noreferrer">политике обработки персональных данных</Link>. Документы откроются в новой вкладке.</p>
+        <p><Link className="textLink" href="/delivery" target="_blank" rel="noopener noreferrer">Условия доставки</Link> · <Link className="textLink" href="/payment" target="_blank" rel="noopener noreferrer">Порядок оплаты</Link></p>
         <p className="cartAsideBack"><Link className="textLink" href="/cart">← Вернуться в корзину</Link></p>
       </aside>
     </section>
